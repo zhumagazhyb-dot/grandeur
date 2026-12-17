@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="apple-touch-icon" href="icon.png">
+<meta name="apple-mobile-web-app-title" content="Grandeur">
+<title>Grandeur — макет</title>
+<meta name="claude:search" content="Демо-макет телефонного пульта автомобиля в стиле приложения электромобиля: охрана, запуск двигателя, багажник, прогрев, карта и история. Белая и чёрная темы. К настоящей машине не подключён.">
+<style>
+:root{color-scheme:light dark}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+body{background:light-dark(#fffffd,#0e0f11);color:light-dark(#111,#f2f2f2);font:13px/1.35 -apple-system,system-ui,sans-serif;max-width:430px;margin:0 auto;padding:max(20px,env(safe-area-inset-top)) 16px calc(76px + env(safe-area-inset-bottom))}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;touch-action:none}
+button:focus-visible{outline:2px solid light-dark(#111,#f2f2f2);outline-offset:2px}
+svg.i{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+header{padding:0 4px}
+h1{font-size:21px;font-weight:600}
+.demo{float:right;font-size:11px;color:#9a9a9a;border:1px solid light-dark(#f4f4f4,#26292d);border-radius:99px;padding:2px 8px}
+.range{display:flex;gap:12px;align-items:center;font-weight:600;margin-top:6px}
+.range span{display:flex;gap:4px;align-items:center}
+#status{color:#9b9b9b;font-size:12px;margin-top:2px;min-height:17px}
+.carbox{position:relative;margin:14px 0 20px}.carbox::before{content:"";position:absolute;left:0;right:0;bottom:-10px;height:46%;background:radial-gradient(closest-side,light-dark(transparent,#ffffff1f),transparent)}.car{display:block;position:relative;width:100%;height:auto}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);row-gap:18px}
+.act{display:flex;flex-direction:column;align-items:center;gap:9px;font-size:12px;color:light-dark(#666,#a9adb2);white-space:nowrap}
+.act[hidden]{display:none}
+.act i{--p:0;width:56px;height:56px;border-radius:50%;display:grid;place-items:center;color:light-dark(#222,#eee);background:radial-gradient(light-dark(#fafafa,#1b1d20) 63%,transparent 64%),conic-gradient(light-dark(#111,#f2f2f2) calc(var(--p)*1%),light-dark(#f4f4f4,#26292d) 0)}
+.act.on i{color:light-dark(#fff,#111);background:radial-gradient(light-dark(#222,#f2f2f2) 63%,transparent 64%),conic-gradient(light-dark(#222,#f2f2f2) calc(var(--p)*1%),light-dark(#222,#f2f2f2) 0)}
+#more{display:block;margin:8px auto;width:44px;height:26px;color:light-dark(#666,#a9adb2)}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:13px;margin:8px 0}
+.card{height:170px;border-radius:16px;background:light-dark(#f8f8f8,#1a1c1f);border:1px solid light-dark(#f4f4f4,#26292d);position:relative;overflow:hidden}
+.temp{position:absolute;left:19px;top:13px;font-size:30px;font-weight:600}
+.temp small{font-size:14px;margin-left:3px}
+#mins{position:absolute;left:19px;top:52px;color:#9b9b9b;z-index:1}
+.sb{position:absolute;left:11px;width:40px;height:40px;border-radius:50%;background:light-dark(#fff,#24272b);border:1px solid light-dark(#eee,#26292d);display:grid;place-items:center;color:light-dark(#777,#aaa);z-index:1}.sb svg{width:21px;height:21px}.sb b{position:absolute;right:-3px;top:-3px;font-size:10px}
+#heat{bottom:56px}#vent{bottom:11px}#heat.on{background:#e8702a;color:#fff}#vent.on{background:#3b7ff0;color:#fff}.sb.on b{color:light-dark(#111,#fff)}
+.seat.heat{filter:drop-shadow(0 0 9px #ff7a1a)}.seat.vent{filter:drop-shadow(0 0 9px #3b8cff)}
+#fan svg{width:24px;height:24px}
+.seat{position:absolute;right:-2px;bottom:-2px;height:112px;width:auto}
+.map{display:block;width:100%;height:116px}
+#bigmap{height:60vh;border-radius:16px;overflow:hidden}
+.addr{display:flex;gap:8px;align-items:center;padding:8px 12px;color:#999;font-size:12px}
+.addr svg{width:18px;height:18px;flex:none}
+h3{font-size:15px;font-weight:600;margin:18px 4px 8px}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.tiles div{background:light-dark(#f8f8f8,#1a1c1f);border-radius:14px;padding:10px 12px}.tiles small,.feed small{display:block;color:#9b9b9b;font-size:11px}.tiles b{font-size:14px;font-weight:600}
+.feed{list-style:none;background:light-dark(#f8f8f8,#1a1c1f);border-radius:14px;padding:2px 14px}.feed li{display:flex;justify-content:space-between;align-items:center;padding:11px 0}.feed li+li{border-top:1px solid light-dark(#eee,#26292d)}
+.ok{color:#3f9d52;font-weight:600}label.row{align-items:center}label.row input{width:20px;height:20px;accent-color:#3f9d52}
+h2{font-size:21px;font-weight:600;margin:0 4px 12px}
+.row{display:flex;justify-content:space-between;width:100%;text-align:left;padding:15px 16px;background:light-dark(#f8f8f8,#1a1c1f);border-radius:14px;margin-bottom:8px;color:light-dark(#222,#eee);font-size:15px}
+nav{position:fixed;left:0;right:0;bottom:0;background:light-dark(#fffffd,#0e0f11);display:flex;justify-content:center;padding:6px 6px max(6px,env(safe-area-inset-bottom))}
+nav button{flex:1;max-width:86px;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:10px;color:light-dark(#333,#9da1a6)}
+nav button[aria-current]{color:light-dark(#000,#fff);font-weight:600}
+nav button[aria-current] .fill{fill:currentColor}
+#toast{position:fixed;left:50%;bottom:86px;transform:translateX(-50%);background:light-dark(#111e,#f2f2f2ee);color:light-dark(#fff,#111);border-radius:99px;padding:8px 16px;width:max-content;max-width:90vw;z-index:2}
+#toast:empty{display:none}
+.m-bg{fill:light-dark(#f3f5f4,#1f2326)}.m-park{fill:light-dark(#b9e29a,#2f4a2a)}.m-road{stroke:light-dark(#fff,#383d42)}
+.theme{display:flex;gap:8px;margin-top:12px}.theme button{flex:1;padding:12px;border-radius:12px;background:light-dark(#f8f8f8,#1a1c1f)}
+.theme button[aria-pressed=true]{background:light-dark(#222,#f2f2f2);color:light-dark(#fff,#111);font-weight:600}
+.demo{margin-left:8px}#themeQuick{float:right;width:30px;height:24px;font-size:16px}
+.wheel-rim{stroke:light-dark(transparent,#4a4e54);stroke-width:1.5}
+</style>
+</head>
+<body>
+<main id="home">
+<header>
+<button id="themeQuick" aria-label="Сменить тему">◐</button><span class="demo">демо</span>
+<h1>Мой Grandeur</h1>
+<div class="range">
+<span><svg width="18" height="11" viewBox="0 0 18 11" aria-label="Аккумулятор"><rect x=".7" y=".7" width="14.6" height="9.6" rx="3" fill="none" stroke="#6cc070" stroke-width="1.4"/><rect x="2.6" y="2.6" width="10.8" height="5.8" rx="1.5" fill="#6cc070"/><path d="M17 4v3" stroke="#6cc070" stroke-width="1.6"/></svg>12,2 В</span>
+<span><svg width="9" height="12" viewBox="0 0 9 12" aria-label="Температура"><path d="M4.500 0C6 3 9 5 9 7.500a4.500 4.500 0 01-9 0C0 5 3 3 4.500 0z" fill="#4a6cf0"/></svg><b class="deg"></b> °C</span>
+</div>
+<p id="status" aria-live="polite"></p>
+</header>
+
+<div class="carbox"><img class="car" src="car.png" width="1400" height="552" alt="Мой Grandeur"></div>
+
+<div class="grid">
+<button class="act" data-cmd="lock" data-hold><i><svg class="i" viewBox="0 0 24 24"><path id="shackle"/><rect x="5" y="11" width="14" height="9" rx="3"/><path d="M10 15.500h4"/></svg></i><span id="lockLabel"></span></button>
+<button class="act" data-cmd="engine" data-hold><i><svg class="i" viewBox="0 0 24 24"><path d="M12 3v8M7 6a8 8 0 1010 0"/></svg></i><span id="engineLabel"></span></button>
+<button class="act" data-cmd="trunk" data-hold><i><svg class="i" viewBox="0 0 24 24"><path d="M3 9h8c3 0 4-5 10-5M4 15h3M13 15h8"/><circle cx="10" cy="15" r="3"/></svg></i>Багажник</button>
+<button class="act" data-cmd="quiet" data-hold><i><svg class="i" viewBox="0 0 24 24"><path d="M5 10v4h3l5 4V6l-5 4zM17 10l4 4M21 10l-4 4"/></svg></i>Бесшумно</button>
+<button class="act" data-msg="Свободные руки: переключено" data-hold><i><svg class="i" viewBox="0 0 24 24"><path d="M5 9q7-7 14 0M8 12q4-4 8 0M9 21v-4a3 3 0 016 0v4"/></svg></i>Без рук</button>
+<button class="act" data-msg="Антиограбление: переключено" data-hold><i><svg class="i" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-4 8-8 9-4-1-8-4-8-9V6z"/></svg></i>Антиугон</button>
+<button class="act" data-msg="Звоним на устройство"><i><svg class="i" viewBox="0 0 24 24"><path d="M3 10v4h6l10 4V6L9 10zM9 14v5h3v-4"/></svg></i>Найти авто</button>
+<button class="act extra" data-msg="Видеорегистратор" hidden><i><svg class="i" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="12" rx="3"/><circle cx="12" cy="13" r="3"/></svg></i>Камера</button>
+<button class="act extra" data-msg="Запрошен баланс SIM" hidden><i><svg class="i" viewBox="0 0 24 24"><path d="M6 4h8l4 4v12H6zM9 12h6v5H9z"/></svg></i>Баланс SIM</button>
+<button class="act extra" data-msg="Моточасы сброшены" data-hold hidden><i><svg class="i" viewBox="0 0 24 24"><path d="M5 12a7 7 0 107-7H8M10 2L7 5l3 3M12 9v4l3 1"/></svg></i>Моточасы</button>
+</div>
+<button id="more" aria-expanded="false" aria-label="Ещё команды"><svg class="i" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button>
+
+<div class="pair">
+<div class="card">
+<div class="temp"><b class="deg"></b><small>°C</small></div>
+<button id="mins"></button>
+<img class="seat" src="seat.png" alt="">
+<button class="sb" id="heat" data-label="Обогрев сиденья"><svg class="i" viewBox="0 0 24 24"><path d="M7 4q-3 4 0 8t0 8M12 4q-3 4 0 8t0 8M17 4q-3 4 0 8t0 8"/></svg><b></b></button>
+<button class="sb" id="vent" data-label="Обдув сиденья"><svg class="i" viewBox="0 0 24 24"><path d="M3 8h11a3 3 0 10-3-3M3 12h15a3 3 0 11-3 3M3 16h7"/></svg><b></b></button>
+</div>
+<div class="card">
+<svg class="map" viewBox="0 0 166 116" preserveAspectRatio="xMidYMid slice" aria-label="Схема карты"><rect class="m-bg" width="166" height="116"/><path d="M120 0h46v14z" class="m-park"/><path d="M0 26l166 26M44 116V84q0-10 10-10h112M140 52v64" class="m-road" stroke-width="7" fill="none"/><g transform="translate(62 62)"><rect width="44" height="20" rx="9" fill="#b9bdc2"/><rect x="11" y="2" width="22" height="16" rx="5" fill="#1b1e21"/></g></svg>
+<p class="addr"><svg class="i" viewBox="0 0 24 24"><path d="M12 21q-7-7-7-11a7 7 0 0114 0q0 4-7 11z"/><circle cx="12" cy="10" r="2"/></svg>Алматы, пример адреса машины</p>
+</div>
+</div>
+<h3>Состояние</h3>
+<button class="row" id="diag">Диагностика <span class="ok">Ошибок нет ✓</span></button>
+<div class="tiles"><div><small>Двери</small><b>Закрыты</b></div><div><small>Капот</small><b>Закрыт</b></div><div><small>Багажник</small><b id="stTrunk">Закрыт</b></div><div><small>Двигатель</small><b id="stEngine">Заглушен</b></div><div><small>Ручник</small><b>Включён</b></div><div><small>Связь</small><b>GSM</b></div></div>
+<h3>Сегодня</h3>
+<div class="tiles"><div><small>Поездки</small><b>2</b></div><div><small>Пробег</small><b>18 км</b></div><div><small>В пути</small><b>47 мин</b></div></div>
+<h3>Последние события</h3>
+<ul class="feed" id="feed"><li><span>Дверь пассажира закрыта</span><small>пример</small></li><li><span>Поставлено на охрану</span><small>пример</small></li><li><span>Двигатель заглушен</span><small>пример</small></li></ul>
+</main>
+
+<main id="log" hidden><h2>История</h2><div id="events"><p id="empty">Пока событий нет.</p></div></main>
+<main id="map" hidden><h2>Карта</h2><div id="bigmap"><p>Карта 2ГИС появится, когда в config.js будет ключ.</p></div></main>
+<main id="service" hidden><h2>Сервис</h2><h3>Диагностика</h3>
+<div class="row"><span>Ошибки двигателя</span><span class="ok">Не выявлено ✓</span></div>
+<div class="row"><span>Аккумулятор</span><span class="ok">12,2 В</span></div>
+<h3>Обслуживание</h3>
+<div class="row"><span>Моточасы</span><span>пример: 42 ч</span></div>
+<button class="row" data-ask="Запрошен баланс SIM">Баланс SIM-карты <span>›</span></button>
+<button class="row" data-ask="Звоним на устройство">Позвонить на устройство <span>›</span></button>
+<h3>Уведомления</h3>
+<label class="row">Тревога и удар<input type="checkbox" role="switch" switch checked></label>
+<label class="row">Охрана поставлена и снята<input type="checkbox" role="switch" switch checked></label>
+<label class="row">Запуск двигателя<input type="checkbox" role="switch" switch checked></label>
+<label class="row">Низкий заряд аккумулятора<input type="checkbox" role="switch" switch checked></label>
+</main>
+<main id="me" hidden><h2>Я</h2><p>Тема</p><div class="theme"><button data-theme="light dark">Авто</button><button data-theme="light">Белая</button><button data-theme="dark">Чёрная</button></div></main>
+
+<div id="toast" role="status"></div>
+<nav>
+<button data-tab="log"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg>История</button>
+<button data-tab="map"><svg class="i" viewBox="0 0 24 24"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2zM9 4v14M15 6v14"/></svg>Карта</button>
+<button data-tab="home" aria-current="page"><svg class="i" viewBox="0 0 24 24"><path class="fill" d="M3 17v-4l2.500-6h13l2.500 6v4zM6 17v2.500M18 17v2.500"/><path d="M8 13h8" style="stroke:#fff"/></svg>Машина</button>
+<button data-tab="service"><svg class="i" viewBox="0 0 24 24"><path d="M12 3l8 4.500v9L12 21l-8-4.500v-9zM9 9l3 3 3-3M12 12v4"/></svg>Сервис</button>
+<button data-tab="me"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="7" r="4"/><path d="M4 21q1-7 8-7t8 7"/></svg>Я</button>
+</nav>
+
+<script src="config.js"></script>
+<script>
+const $=s=>document.querySelector(s),$$=s=>document.querySelectorAll(s);
+const s={armed:true,engine:false,trunk:false,left:0,mins:15};
+let tick,toastT;
+
+function run(cmd){
+  if(cmd==='lock'||cmd==='quiet'){s.armed=!s.armed;if(s.armed)s.trunk=false;
+    return (s.armed?'Поставлено на охрану':'Снято с охраны')+(cmd==='quiet'?' бесшумно':'')}
+  if(cmd==='trunk'){s.trunk=!s.trunk;return s.trunk?'Багажник открыт':'Багажник закрыт'}
+  if(cmd==='engine'){
+    s.engine=!s.engine;clearInterval(tick);
+    s.left=s.engine?s.mins*60:0;
+    if(s.engine)tick=setInterval(()=>{if(--s.left<=0)add(run('engine'));render()},1000);
+    return s.engine?'Двигатель запущен':'Двигатель заглушен';
+  }
+}
+function toast(t){$('#toast').textContent=t;clearTimeout(toastT);toastT=setTimeout(()=>$('#toast').textContent='',2000)}
+function add(text){
+  $('#empty')?.remove();
+  const d=document.createElement('div');d.className='row';
+  d.append(text,Object.assign(document.createElement('span'),{textContent:new Date().toLocaleTimeString('ru',{hour:'2-digit',minute:'2-digit'})}));
+  $('#events').prepend(d);
+  const li=document.createElement('li');
+  li.append(Object.assign(document.createElement('span'),{textContent:text}),Object.assign(document.createElement('small'),{textContent:d.lastChild.textContent}));
+  $('#feed').prepend(li);while($('#feed').children.length>3)$('#feed').lastChild.remove();toast('Демо: '+text);
+}
+function render(){
+  const t=`${Math.floor(s.left/60)}:${String(s.left%60).padStart(2,'0')}`;
+  $('#stTrunk').textContent=s.trunk?'Открыт':'Закрыт';$('#stEngine').textContent=s.engine?'Работает':'Заглушен';
+  $('#status').textContent=(s.armed?'Припаркована · под охраной':'Припаркована · охрана снята')+(s.engine?` · прогрев ${t}`:'')+(s.trunk?' · багажник открыт':'');
+  $$('.deg').forEach(e=>e.textContent=s.engine?'4,0':'−7,0');
+  $('#lockLabel').textContent=s.armed?'Охрана':'Открыта';
+  $('#shackle').setAttribute('d',s.armed?'M8 11V8a4 4 0 018 0v3':'M8 11V8a4 4 0 017.700-1.500');
+  $('#engineLabel').textContent=s.engine?'Заглушить':'Запуск';
+  $('#mins').textContent=`Прогрев ${s.mins} мин ›`;
+  $('[data-cmd=engine].act').classList.toggle('on',s.engine);
+}
+function fire(b){const r=run(b.dataset.cmd);add(b.dataset.msg||r);render()}
+
+$$('[data-cmd],[data-msg]').forEach(b=>{
+  if(!('hold'in b.dataset)){b.onclick=()=>fire(b);return}
+  const ring=b.querySelector('i')||b;let raf,done;
+  const stop=()=>{if(raf&&!done)toast('Удерживайте 1 секунду');cancelAnimationFrame(raf);raf=0;ring.style.setProperty('--p',0)};
+  const start=()=>{if(raf)return;done=false;const t0=performance.now();
+    const step=now=>{const p=(now-t0)/10;ring.style.setProperty('--p',Math.min(p,100));
+      if(p>=100){done=true;ring.style.setProperty('--p',0);fire(b)}else raf=requestAnimationFrame(step)};
+    raf=requestAnimationFrame(step)};
+  b.onpointerdown=start;b.onpointerup=b.onpointerleave=b.onpointercancel=b.onblur=stop;
+  b.onkeydown=e=>{if((e.key===' '||e.key==='Enter')&&!e.repeat){e.preventDefault();start()}};
+  b.onkeyup=stop;b.oncontextmenu=e=>e.preventDefault();
+});
+// seat heating and ventilation: levels 0-3, only one of the two at a time
+const seat={heat:0,vent:0};
+function seats(){
+  for(const k in seat){const b=$('#'+k);b.classList.toggle('on',seat[k]>0);b.querySelector('b').textContent=seat[k]||'';
+    b.setAttribute('aria-label',b.dataset.label+(seat[k]?', уровень '+seat[k]:', выключен'));$('.seat').classList.toggle(k,seat[k]>0)}
+}
+$$('.sb').forEach(b=>b.onclick=()=>{const k=b.id,v=(seat[k]+1)%4;seat.heat=seat.vent=0;seat[k]=v;seats();add(b.dataset.label+(v?': уровень '+v:' выключен'))});
+seats();
+$('#diag').onclick=()=>$('[data-tab=service]').click();
+$$('[data-ask]').forEach(b=>b.onclick=()=>add(b.dataset.ask));
+$('#mins').onclick=()=>{s.mins={10:15,15:20,20:10}[s.mins];render()};
+$('#more').onclick=e=>{const b=e.currentTarget,o=b.getAttribute('aria-expanded')!=='true';b.setAttribute('aria-expanded',o);b.firstElementChild.style.transform=o?'rotate(180deg)':'';$$('.extra').forEach(x=>x.hidden=!o)};
+$$('nav button').forEach(b=>b.onclick=()=>{
+  $$('main').forEach(m=>m.hidden=m.id!==b.dataset.tab);
+  $$('nav button').forEach(x=>x===b?x.setAttribute('aria-current','page'):x.removeAttribute('aria-current'));
+  scrollTo(0,0);
+});
+function theme(v){
+  document.documentElement.style.colorScheme=v;
+  $$('.theme button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.theme===v));
+  try{localStorage.theme=v}catch{}
+}
+$$('.theme button').forEach(b=>b.onclick=()=>theme(b.dataset.theme));
+$('#themeQuick').onclick=()=>{const c=document.documentElement.style.colorScheme,dark=c==='dark'||(c!=='light'&&matchMedia('(prefers-color-scheme:dark)').matches);theme(dark?'light':'dark')};
+let saved;try{saved=localStorage.theme}catch{}
+theme(saved||'light dark');
+render();
+
+// 2GIS: the key lives in config.js; without it the drawn placeholder stays
+if(window.DGIS_KEY){
+  const car=[76.9286,43.2380]; // demo point, central Almaty
+  const show=el=>{const m=new mapgl.Map(el,{center:car,zoom:14,key:window.DGIS_KEY});new mapgl.Marker(m,{coordinates:car})};
+  const sdk=document.createElement('script');sdk.src='https://mapgl.2gis.com/api/js/v1';
+  sdk.onerror=()=>toast('Карта 2ГИС не загрузилась');
+  sdk.onload=()=>{
+    const small=document.createElement('div');small.className='map';$('svg.map').replaceWith(small);show(small);
+    let big;const openBig=()=>{if(big)return;big=$('#bigmap');big.textContent='';show(big)};
+    $('[data-tab=map]').addEventListener('click',openBig);if(!$('#map').hidden)openBig();
+  };
+  document.head.append(sdk);
+}
+</script>
+</body>
+</html>
